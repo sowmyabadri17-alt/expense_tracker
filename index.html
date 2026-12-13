@@ -7,54 +7,162 @@
     <title>Personal Expense Tracker</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <header>
-        <h1>Personal Expense Tracker</h1>
-        <p>Manage your money wisely!</p>
-    </header>
+<header class="header">
+    <h1>My Expense Tracker</h1>
+    <p>Track your money. Manage your future.</p>
+    <div id="todayDate"></div>
+</header>
 
-    <main>
-        <section class="summary">
-            <div>
-                <h3>Total Income</h3>
-                <p id="income">₹0</p>
-            </div>
+<main class="container">
 
-            <div>
-                <h3>Total Expenses</h3>
-                <p id="expenses">₹0</p>
-            </div>
+    <!-- Financial Summary -->
+    <section class="summary">
 
-            <div>
-                <h3>Balance</h3>
-                <p id="balance">₹0</p>
-            </div>
-        </section>
+        <div class="card income-card">
+            <h3>Total Income</h3>
+            <p id="income">₹0.00</p>
+        </div>
 
-        <section class="transaction-form">
-            <h2>Add Transaction</h2>
+        <div class="card expense-card">
+            <h3>Total Expenses</h3>
+            <p id="expenses">₹0.00</p>
+        </div>
 
-            <input type="text" id="description"
-                placeholder="Enter description">
+        <div class="card balance-card">
+            <h3>Available Balance</h3>
+            <p id="balance">₹0.00</p>
+        </div>
 
-            <input type="number" id="amount"
-                placeholder="Enter amount">
+    </section>
 
+    <!-- Add Transaction -->
+    <section class="form-section">
+
+        <h2>Add Transaction</h2>
+
+        <div class="form-group">
+            <label>Transaction Type</label>
             <select id="type">
-                <option value="income">Income</option>
                 <option value="expense">Expense</option>
+                <option value="income">Income</option>
             </select>
+        </div>
 
-            <button id="addBtn">Add Transaction</button>
-        </section>
+        <div class="form-group">
+            <label>Select Category</label>
 
-        <section>
-            <h2>Transaction History</h2>
-            <ul id="transactionList"></ul>
-        </section>
-    </main>
+            <div class="category-grid" id="categoryGrid">
 
-    <script src="script.js"></script>
+                <button type="button" class="category-btn active" data-category="Food">🍔 Food</button>
+                <button type="button" class="category-btn" data-category="Travel">🚌 Travel</button>
+                <button type="button" class="category-btn" data-category="Shopping">🛍️ Shopping</button>
+                <button type="button" class="category-btn" data-category="Education">📚 Education</button>
+                <button type="button" class="category-btn" data-category="Bills">💡 Bills</button>
+                <button type="button" class="category-btn" data-category="Health">🏥 Health</button>
+                <button type="button" class="category-btn" data-category="Snacks">☕ Snacks</button>
+                <button type="button" class="category-btn" data-category="Rent">🏠 Rent</button>
+                <button type="button" class="category-btn" data-category="Other">📦 Other</button>
+
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Amount (₹)</label>
+            <input type="number" id="amount"
+                placeholder="Enter amount" min="0.01" step="0.01">
+        </div>
+
+        <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="transactionDate">
+        </div>
+
+        <div class="form-group">
+            <label>Optional Description</label>
+            <input type="text" id="description"
+                placeholder="Add a note if needed">
+        </div>
+
+        <button type="button" id="addBtn" class="add-btn">
+            + Add Transaction
+        </button>
+
+    </section>
+
+    <!-- Reports -->
+    <section class="reports">
+
+        <h2>Expense Reports</h2>
+
+        <div class="report-controls">
+
+            <div>
+                <label>Report Type</label>
+                <select id="reportType">
+                    <option value="daily">Daily Report</option>
+                    <option value="weekly">Weekly Report</option>
+                    <option value="monthly">Monthly Report</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Select Date</label>
+                <input type="date" id="reportDate">
+            </div>
+
+        </div>
+
+        <div class="report-cards">
+
+            <div class="card">
+                <h3>Report Income</h3>
+                <p id="reportIncome">₹0.00</p>
+            </div>
+
+            <div class="card">
+                <h3>Report Expenses</h3>
+                <p id="reportExpenses">₹0.00</p>
+            </div>
+
+            <div class="card">
+                <h3>Report Balance</h3>
+                <p id="reportBalance">₹0.00</p>
+            </div>
+
+        </div>
+
+        <p id="reportPeriod"></p>
+
+    </section>
+
+    <!-- Transaction History -->
+    <section class="history">
+
+        <h2>Transaction History</h2>
+
+        <div class="history-controls">
+            <label for="historyFilter">Filter transactions</label>
+            <select id="historyFilter">
+                <option value="all">All Transactions</option>
+                <option value="income">Income Only</option>
+                <option value="expense">Expenses Only</option>
+            </select>
+        </div>
+
+        <div id="transactionList"></div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>Personal Expense Tracker | Manage Money Wisely ❤️</p>
+</footer>
+
+<script src="script.js"></script>
+
 </body>
 </html>
