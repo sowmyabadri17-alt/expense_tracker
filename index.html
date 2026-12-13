@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Personal Expense Tracker</h1>
+        <p>Manage your money wisely!</p>
+    </header>
+
+    <main>
+        <section class="summary">
+            <div>
+                <h3>Total Income</h3>
+                <p id="income">₹0</p>
+            </div>
+
+            <div>
+                <h3>Total Expenses</h3>
+                <p id="expenses">₹0</p>
+            </div>
+
+            <div>
+                <h3>Balance</h3>
+                <p id="balance">₹0</p>
+            </div>
+        </section>
+
+        <section class="transaction-form">
+            <h2>Add Transaction</h2>
+
+            <input type="text" id="description"
+                placeholder="Enter description">
+
+            <input type="number" id="amount"
+                placeholder="Enter amount">
+
+            <select id="type">
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select>
+
+            <button id="addBtn">Add Transaction</button>
+        </section>
+
+        <section>
+            <h2>Transaction History</h2>
+            <ul id="transactionList"></ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
